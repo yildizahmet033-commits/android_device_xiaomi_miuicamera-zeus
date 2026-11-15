@@ -3,22 +3,23 @@ attribute vendor_hal_camerapostproc_xiaomi_client;
 attribute vendor_hal_camerapostproc_xiaomi_server;
 
 hal_client_domain(platform_app, vendor_hal_camerapostproc_xiaomi)
+hal_client_domain(platform_app_36, vendor_hal_camerapostproc_xiaomi)
 
-binder_use(platform_app)
-binder_call(platform_app, hal_camera_default)
-binder_call(platform_app, vendor_hal_camerapostproc_xiaomi)
-allow platform_app vendor_hal_camerapostproc_xiaomi_hwservice:hwservice_manager find;
+binder_use(platform_app_all)
+binder_call(platform_app_all, hal_camera_default)
+binder_call(platform_app_all, vendor_hal_camerapostproc_xiaomi)
+allow platform_app_all vendor_hal_camerapostproc_xiaomi_hwservice:hwservice_manager find;
 
-allow platform_app adsprpcd_file:dir { open read search };
-allow platform_app vendor_xdsp_device:chr_file { ioctl open read write };
-allow platform_app vendor_qdsp_device:chr_file { ioctl open read write };
+allow platform_app_all adsprpcd_file:dir { open read search };
+allow platform_app_all vendor_xdsp_device:chr_file { ioctl open read write };
+allow platform_app_all vendor_qdsp_device:chr_file { ioctl open read write };
 
-allow platform_app vendor_camera_data_file:dir { append map r_dir_perms write };
-allow platform_app vendor_camera_data_file:file { getattr open read };
+allow platform_app_all vendor_camera_data_file:dir { append map r_dir_perms write };
+allow platform_app_all vendor_camera_data_file:file { getattr open read };
 
-allow platform_app app_data_file:file execute;
+allow platform_app_all app_data_file:file execute;
 
 # Properties
-get_prop(platform_app, vendor_camera_sensor_prop)
-get_prop(platform_app, vendor_display_prop)
-get_prop(platform_app, vendor_panel_info_prop)
+get_prop(platform_app_all, vendor_camera_sensor_prop)
+get_prop(platform_app_all, vendor_display_prop)
+get_prop(platform_app_all, vendor_panel_info_prop)
